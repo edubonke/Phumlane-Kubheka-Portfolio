@@ -18,6 +18,19 @@
   <link rel="preload" href="./assets/portrait-full.webp" as="image" type="image/webp">
   <link rel="stylesheet" href="./assets/site.css">
   <link rel="stylesheet" href="./assets/motion.css">
+  <style>
+    #learning-development{scroll-margin-top:6rem;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .ld-heading{font:700 clamp(38px,6.2vw,88px)/1 var(--display);letter-spacing:-.065em;margin:0 0 18px;overflow-wrap:break-word}
+    .ld-intro{max-width:70ch;margin:0 0 28px;font-size:clamp(16px,1.6vw,20px);line-height:1.6}
+    .ld-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 24px}
+    .ld-panel,.ld-example{padding:clamp(18px,3vw,34px);border:1px solid var(--line);border-radius:12px;background:var(--light)}
+    .ld-panel h3,.ld-example h3{margin:0 0 10px;font:700 23px/1.2 var(--display);letter-spacing:-.025em}
+    .ld-panel p,.ld-example p{margin:0;line-height:1.65}
+    .ld-example p+p{margin-top:12px}
+    .ld-example ol{padding-inline-start:1.4rem;line-height:1.65}
+    .ld-example li+li{margin-top:.45rem}
+    @media(max-width:760px){.ld-grid{grid-template-columns:minmax(0,1fr)}}
+  </style>
   <script defer src="./assets/site.js"></script>
   <script defer src="./assets/motion.js"></script>
   <title>Phumlane Kubheka — Technology, made human</title>
@@ -46,7 +59,7 @@
           <p class="eyebrow hero-eyebrow">IT SUPPORT <span>✳</span> WEB DEVELOPMENT <span>✳</span> ICT EDUCATION</p>
           <h1 id="heroHeading"><span class="kinetic-line"><span class="kinetic-inner">Technology,</span></span><span class="kinetic-line"><em class="kinetic-inner">made human.</em></span></h1><button class="hero-replay" type="button" id="heroReplay" aria-label="Replay hero text animation">↻ Replay introduction</button>
           <p class="hero-description">I'm <strong>Phumlane Kubheka</strong> — an ICT lecturer, IT-support practitioner and freelance web developer. I turn technical complexity into systems, websites and learning experiences people can actually use.</p>
-          <div class="hero-actions"><a class="button button-dark" href="#work">Explore my work <span aria-hidden="true">↗</span></a><a class="text-link" href="#about">Get to know me <span aria-hidden="true">↓</span></a></div>
+          <div class="hero-actions"><a class="button button-dark" href="#work">Explore my work <span aria-hidden="true">↗</span></a><a class="text-link" href="#learning-development">Learning &amp; Development <span aria-hidden="true">↓</span></a></div>
           <div class="hero-footnote"><span>01 — SUPPORT</span><span>02 — BUILD</span><span>03 — TEACH</span></div>
         </div>
         <div class="hero-portrait reveal" id="heroPortrait">
@@ -165,12 +178,35 @@
    <span class="visual-corner" aria-hidden="true">↗</span>
   </div>
   <div class="project-info"><div class="project-small"><span class="project-kicker">LEARNING / DOCUMENTATION</span><span class="project-no">08 / 08</span></div>
-   <h3>ICT Teaching &amp; Assessment</h3><p>Accessible End User Computing and Technical Support training, assessments and practical resources.</p>
-   <div class="project-actions"><button class="project-preview" type="button" data-case="training">Read case study <span aria-hidden="true">↗</span></button><button class="case-link" type="button" data-case="training">Details <span aria-hidden="true">＋</span></button></div>
+   <h3>ICT Teaching &amp; Assessment</h3><p>I adapt learning materials for End User Computing and Technical Support, then use practical tasks and feedback to check understanding.</p>
+   <div class="project-actions"><button class="project-preview" type="button" data-case="training">Read case study <span aria-hidden="true">↗</span></button><a class="link-arrow" href="#learning-development">Learning design <span aria-hidden="true">↓</span></a></div>
   </div>
  </article>
         </div>
         <p class="project-disclaimer">Website previews show the actual deployed sites where embedding is supported. These projects include concepts and prototypes; individual case studies explain their stage and scope.</p>
+      </div>
+    </section>
+
+    <section id="learning-development" class="section-pad" aria-labelledby="learningDevelopmentHeading">
+      <div class="wrap">
+        <p class="label">HR &amp; PEOPLE OPERATIONS / CLASSROOM PRACTICE</p>
+        <h2 id="learningDevelopmentHeading" class="ld-heading">Learning &amp; Development</h2>
+        <p class="ld-intro">At The Finishing College, I develop materials for End User Computing and Technical Support. Learners don’t all start with the same knowledge or confidence, so I adjust the language, pace and amount of guidance while keeping the learning outcome the same.</p>
+        <div class="ld-grid">
+          <article class="ld-panel"><h3>Find the sticking point</h3><p>I ask learners to explain a step or try a short task. That helps me tell whether they need a clearer explanation, more practice or a different example.</p></article>
+          <article class="ld-panel"><h3>Adapt the material</h3><p>I break unfamiliar tasks into short steps, explain new terms in plain language and use a worked example before guided practice. I reduce the prompts as learners become more confident.</p></article>
+          <article class="ld-panel"><h3>Check what they can do</h3><p>I give learners a fresh task to try independently, offer feedback on the specific step they missed, and revisit anything they still can’t explain or apply.</p></article>
+        </div>
+        <article class="ld-example" aria-labelledby="learningExampleHeading">
+          <h3 id="learningExampleHeading">Example: Teaching Excel formulas</h3>
+          <p>This illustrative example shows how I structure a practical resource:</p>
+          <ol>
+            <li><strong>Show:</strong> Use a sample weekly stock register to demonstrate how a formula totals quantities. Explain what each part of the formula refers to.</li>
+            <li><strong>Practise together:</strong> Ask learners to total a different set of rows, with prompts to help them choose the right range and check their answer.</li>
+            <li><strong>Try independently:</strong> Give learners a fresh sheet with a different layout. Ask them to find the quantities, calculate the total and explain their choice of range.</li>
+          </ol>
+          <p><strong>How it connects to HR:</strong> I apply this approach in my lecturer role. It also translates to staff onboarding and workplace training: set a clear learning outcome, develop resources that fit the audience and check whether people can apply the skill on their own. My Human Resources Management studies support that connection; I’ve completed N4 and am progressing towards N6.</p>
+        </article>
       </div>
     </section>
 
@@ -223,7 +259,7 @@
       <div class="education-band"><div class="education-head"><span>EDUCATION &amp; CONTINUOUS LEARNING</span><span aria-hidden="true">↘</span></div><div class="education-grid">
         <article><span class="edu-date">2021</span><h3>Higher Certificate in ICT</h3><p>Cape Peninsula University of Technology · 68.5% weighted average · two distinctions</p></article>
         <article><span class="edu-date">IN PROGRESS</span><h3>Process Control Supervision</h3><p>Water and Wastewater Treatment Process Control Supervision · NQF Level 4 · In progress, expected March 2027</p></article>
-        <article><span class="edu-date">ONGOING</span><h3>Human Resource Management</h3><p>N4 completed with two distinctions; progressing towards N6</p></article>
+        <article><span class="edu-date">ONGOING</span><h3>Human Resource Management</h3><p>N4 completed with two distinctions; progressing towards N6</p><p><a href="#learning-development"><u>See my Learning &amp; Development work</u></a></p></article>
         <article><span class="edu-date">2024 — 2025</span><h3>Additional learning</h3><p>IBM AI &amp; Data Fundamentals · Google Project Management Foundations · Cisco IT Essentials · Excel certification</p></article>
       </div></div>
     </div></section>
