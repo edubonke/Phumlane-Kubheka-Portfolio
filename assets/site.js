@@ -290,44 +290,7 @@
     status.textContent="Showing "+shown+" selected "+(shown===1?"project":"projects");
     // Content is always immediately visible after filters, no stale scroll reveal.
     projects.filter(c=>!c.hidden).forEach(c=>c.classList.add("in-view"));
-    queueResizePreviews();
   }));
-
-  // Small live site previews load only near the viewport.
-  const miniFrames=$$(".site-peek");
-  function scalePeek(frame) {
-    const box=frame.parentElement.getBoundingClientRect();
-    frame.style.setProperty("--peek-scale",String(Math.max(.1,box.width/1200)));
-    frame.style.height="760px";
-  }
-  function queueResizePreviews(){miniFrames.forEach(scalePeek);}
-  if ("ResizeObserver" in window) {
-    const ro=new ResizeObserver(entries=>{
-      entries.forEach(entry=>{
-        const frame=$(".site-peek",entry.target);
-        if(frame)scalePeek(frame);
-      });
-    });
-    $$(".project-visual").forEach(v=>ro.observe(v));
-  } else addEventListener("resize",queueResizePreviews,{passive:true});
-  queueResizePreviews();
-  const loadPeek=frame => {
-    if(!frame || !frame.dataset.src)return;
-    const address=frame.dataset.src;
-    delete frame.dataset.src;
-    frame.addEventListener("load",()=>frame.parentElement.classList.add("peek-loaded"),{once:true});
-    frame.src=address;
-  };
-  if("IntersectionObserver" in window) {
-    const peeker=new IntersectionObserver(entries=> {
-      entries.forEach(entry=>{
-        if(!entry.isIntersecting)return;
-        loadPeek(entry.target);
-        peeker.unobserve(entry.target);
-      });
-    },{rootMargin:"300px 0px",threshold:0});
-    miniFrames.forEach(frame=>peeker.observe(frame));
-  } else miniFrames.forEach(loadPeek);
 
   // Native dialogs support escape and keyboard focus automatically.
   const preview=$("#previewDialog");
@@ -336,7 +299,23 @@
   const device=$("#deviceFrame");
   const previewOpen=$("#openWebsite");
   const previewModes=$$("[data-size]",preview);
-  let activeUrl="";
+  const previewStatus=$("#previewStatus");
+  const directTip='If the preview is blank, use “Open original” to view the live site directly.';
+  let activeUrl="", previewTimer=0;
+  function loadProjectPreview() {
+    if(!activeUrl)return;
+    clearTimeout(previewTimer);
+    previewStatus.textContent='Loading live preview. You can also choose “Open original”.';
+    previewFrame.src=activeUrl;
+    previewTimer=setTimeout(()=>{
+      previewStatus.textContent='This preview is taking longer than expected. Choose “Open original” to go straight to the site.';
+    },6500);
+  }
+  previewFrame.addEventListener("load",()=>{
+    if(!preview.open||!activeUrl)return;
+    clearTimeout(previewTimer);
+    previewStatus.textContent=directTip;
+  });
   function setPreviewSize(size) {
     device.classList.toggle("mobile",size==="mobile");
     previewModes.forEach(btn=>btn.setAttribute("aria-pressed",String(btn.dataset.size===size)));
@@ -351,14 +330,15 @@
     setPreviewSize("desktop");
     preview.showModal();
     doc.body.style.overflow="hidden";
-    previewFrame.src=activeUrl;
+    loadProjectPreview();
   }));
   previewModes.forEach(btn=>btn.addEventListener("click",()=>setPreviewSize(btn.dataset.size)));
   $("#closePreview").addEventListener("click",()=>preview.close());
-  $("#reloadPreview").addEventListener("click",()=>{if(activeUrl)previewFrame.src=activeUrl;});
+  $("#reloadPreview").addEventListener("click",loadProjectPreview);
   preview.addEventListener("click",event=>{if(event.target===preview)preview.close();});
   preview.addEventListener("close",()=>{
-    previewFrame.src="about:blank";activeUrl="";
+    clearTimeout(previewTimer);
+    activeUrl="";previewFrame.src="about:blank";
     doc.body.style.overflow="";
   });
 
