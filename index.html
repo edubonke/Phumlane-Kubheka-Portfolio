@@ -29,7 +29,15 @@
     .ld-example p+p{margin-top:12px}
     .ld-example ol{padding-inline-start:1.4rem;line-height:1.65}
     .ld-example li+li{margin-top:.45rem}
-    @media(max-width:760px){.ld-grid{grid-template-columns:minmax(0,1fr)}}
+    .ld-walkthrough{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:start;margin:20px 0}
+    .ld-walkthrough ol,.ld-sheet{margin:0;min-width:0}
+    .ld-sheet table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.45}
+    .ld-sheet caption{text-align:left;padding:0 0 8px;font-weight:700}
+    .ld-sheet th,.ld-sheet td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+    .ld-sheet code,.ld-example code{overflow-wrap:anywhere}
+    .ld-result{box-shadow:inset 0 0 0 2px currentColor;font-weight:700}
+    .ld-sheet figcaption{margin-top:8px;font-size:13px;line-height:1.55}
+    @media(max-width:760px){.ld-grid,.ld-walkthrough{grid-template-columns:minmax(0,1fr)}}
   </style>
   <script defer src="./assets/site.js"></script>
   <script defer src="./assets/motion.js"></script>
@@ -190,22 +198,38 @@
     <section id="learning-development" class="section-pad" aria-labelledby="learningDevelopmentHeading">
       <div class="wrap">
         <p class="label">HR &amp; PEOPLE OPERATIONS / CLASSROOM PRACTICE</p>
-        <h2 id="learningDevelopmentHeading" class="ld-heading">Learning &amp; Development</h2>
+        <h2 id="learningDevelopmentHeading" class="ld-heading">From ICT Teaching to Learning &amp; Development</h2>
         <p class="ld-intro">At The Finishing College, I develop materials for End User Computing and Technical Support. Learners don’t all start with the same knowledge or confidence, so I adjust the language, pace and amount of guidance while keeping the learning outcome the same.</p>
         <div class="ld-grid">
           <article class="ld-panel"><h3>Find the sticking point</h3><p>I ask learners to explain a step or try a short task. That helps me tell whether they need a clearer explanation, more practice or a different example.</p></article>
-          <article class="ld-panel"><h3>Adapt the material</h3><p>I break unfamiliar tasks into short steps, explain new terms in plain language and use a worked example before guided practice. I reduce the prompts as learners become more confident.</p></article>
+          <article class="ld-panel"><h3>Adapt the material</h3><p>I write instructions one step at a time. I show learners what to click, where to find it and what the screen should look like afterwards. That way they can hear the explanation, see the action and follow the written guide at their own pace.</p></article>
           <article class="ld-panel"><h3>Check what they can do</h3><p>I give learners a fresh task to try independently, offer feedback on the specific step they missed, and revisit anything they still can’t explain or apply.</p></article>
         </div>
         <article class="ld-example" aria-labelledby="learningExampleHeading">
           <h3 id="learningExampleHeading">Example: Teaching Excel formulas</h3>
-          <p>This illustrative example shows how I structure a practical resource:</p>
-          <ol>
-            <li><strong>Show:</strong> Use a sample weekly stock register to demonstrate how a formula totals quantities. Explain what each part of the formula refers to.</li>
-            <li><strong>Practise together:</strong> Ask learners to total a different set of rows, with prompts to help them choose the right range and check their answer.</li>
-            <li><strong>Try independently:</strong> Give learners a fresh sheet with a different layout. Ask them to find the quantities, calculate the total and explain their choice of range.</li>
-          </ol>
-          <p><strong>How it connects to HR:</strong> I apply this approach in my lecturer role. It also translates to staff onboarding and workplace training: set a clear learning outcome, develop resources that fit the audience and check whether people can apply the skill on their own. My Human Resources Management studies support that connection; I’ve completed N4 and am progressing towards N6.</p>
+          <p>This illustrated mini-guide uses fictional stock figures to show how I structure a practical resource.</p>
+          <div class="ld-walkthrough">
+            <ol>
+              <li><strong>Find the right cell.</strong> Look for column B, labelled Quantity. Click B5, the empty cell next to Total.</li>
+              <li><strong>Enter the formula.</strong> Type <code>=SUM(B2:B4)</code>. This adds the three quantities above the Total row.</li>
+              <li><strong>Check what you see.</strong> Press Enter. B5 should display <strong>12</strong>, not the formula. If the answer differs, check that the formula uses B2 through B4.</li>
+            </ol>
+            <figure class="ld-sheet">
+              <table>
+                <caption>What the worksheet looks like after step 3</caption>
+                <thead><tr><th scope="col">Row</th><th scope="col">A: Item</th><th scope="col">B: Quantity</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">2</th><td>Keyboards</td><td>3</td></tr>
+                  <tr><th scope="row">3</th><td>Mice</td><td>5</td></tr>
+                  <tr><th scope="row">4</th><td>Headsets</td><td>4</td></tr>
+                  <tr><th scope="row">5</th><td>Total</td><td class="ld-result">12 (B5)</td></tr>
+                </tbody>
+              </table>
+              <figcaption>The outlined result cell is B5. It displays 12 after you press Enter.</figcaption>
+            </figure>
+          </div>
+          <p><strong>Check understanding:</strong> Once learners can follow the guide, I give them a sheet with a different layout and fewer prompts. They choose the range themselves and explain why they used it.</p>
+          <p><strong>How it connects to HR:</strong> This is evidence from my ICT lecturer role, not a separate HR role. The same approach can support staff onboarding and workplace training: set a clear learning outcome, design instructions people can follow and check whether they can apply the skill without help. My Human Resources Management studies support that connection; I’ve completed N4 and am progressing towards N6.</p>
         </article>
       </div>
     </section>
