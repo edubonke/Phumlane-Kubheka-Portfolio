@@ -38,6 +38,33 @@
     .ld-result{box-shadow:inset 0 0 0 2px currentColor;font-weight:700}
     .ld-sheet figcaption{margin-top:8px;font-size:13px;line-height:1.55}
     @media(max-width:760px){.ld-grid,.ld-walkthrough{grid-template-columns:minmax(0,1fr)}}
+  
+    #from-day-one{--fdo-paper:#fffdf8;--fdo-ink:#191b1c;--fdo-muted:#4e544e;--fdo-line:#cbc8bf;--fdo-accent:#2536bc;--fdo-lime:#eafd7f;margin-top:24px;scroll-margin-top:6rem;color:var(--fdo-ink)}
+    #from-day-one .card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);border:1px solid var(--fdo-line);border-radius:16px;overflow:hidden;background:var(--fdo-paper)}
+    #from-day-one .cover{background:#242b3c;color:white;padding:26px;display:grid;align-content:space-between;gap:25px;min-height:224px}
+    #from-day-one .cover-tag,#from-day-one .eyebrow{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+    #from-day-one .cover-tag{color:var(--fdo-lime)}
+    #from-day-one .cover strong{font:normal clamp(34px,4.8vw,57px)/.98 var(--serif,Georgia,serif);letter-spacing:-.04em}
+    #from-day-one .cover p{margin:0;color:#e0e6eb;font-size:14px}
+    #from-day-one .cardcopy{padding:25px}
+    #from-day-one h3,#from-day-one h4{font:700 clamp(26px,4.5vw,50px)/1.05 var(--display);letter-spacing:-.055em;margin:5px 0 12px}
+    #from-day-one .cardcopy p{margin:0 0 20px;color:var(--fdo-muted)}
+    #from-day-one .eyebrow,#from-day-one .cardcopy .eyebrow{margin:0 0 12px;color:var(--fdo-accent)}
+    #from-day-one .pill{display:inline-block;border-radius:99px;text-decoration:none;background:var(--fdo-lime);padding:10px 14px;margin:3px 5px 3px 0;color:var(--fdo-ink);font-size:13px;font-weight:750;border:1px solid #a1b246}
+    #from-day-one .pill.download{background:transparent;border-color:#7b7b72}
+    #from-day-one .pill:focus-visible{outline:3px solid var(--fdo-accent);outline-offset:3px}
+    #from-day-one .detail{margin-top:16px;padding:clamp(18px,3vw,34px);scroll-margin-top:6rem;background:#f5f2eb;border:1px solid var(--fdo-line);border-radius:16px}
+    #from-day-one .lede{max-width:66ch;color:var(--fdo-muted)}
+    #from-day-one .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+    #from-day-one .metric,#from-day-one .note{border:1px solid var(--fdo-line);background:var(--fdo-paper);border-radius:12px;padding:12px}
+    #from-day-one .metric strong{display:block;font-size:25px;line-height:1.2;letter-spacing:-.05em}
+    #from-day-one .metric span,#from-day-one .aside{font-size:13px;color:var(--fdo-muted)}
+    #from-day-one .notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    #from-day-one .note h5{font-size:16px;margin:0 0 7px}
+    #from-day-one .note p{font-size:14px;margin:0}
+    #from-day-one .aside{margin:16px 0 0}
+    @media(max-width:660px){#from-day-one .card,#from-day-one .notes{grid-template-columns:minmax(0,1fr)}#from-day-one .cover{min-height:176px;padding:20px}#from-day-one .cardcopy{padding:18px}}
+    @media(max-width:470px){#from-day-one .stats{grid-template-columns:minmax(0,1fr)}}
   </style>
   <script defer src="./assets/site.js?v=preview-on-demand-1"></script>
   <script defer src="./assets/motion.js"></script>
@@ -225,6 +252,12 @@
           <p><strong>Check understanding:</strong> Once learners can follow the guide, I give them a sheet with a different layout and fewer prompts. They choose the range themselves and explain why they used it.</p>
           <p><strong>How it connects to HR:</strong> This is evidence from my ICT lecturer role, not a separate HR role. The same approach can support staff onboarding and workplace training: set a clear learning outcome, design instructions people can follow and check whether they can apply the skill without help. My Human Resources Management studies support that connection; I’ve completed N4 and am progressing towards N6.</p>
         </article>
+        <div id="from-day-one">
+<article class="card" aria-labelledby="from-day-one-heading"><div class="cover"><span class="cover-tag">01 / Learning design</span><strong aria-hidden="true">From<br>Day One.</strong><p>30-day onboarding plan · Fictional company</p></div><div class="cardcopy"><p class="eyebrow">Portfolio simulation</p><h3 id="from-day-one-heading">From Day One</h3><p>A 30-day onboarding plan with a visual learning guide, an Excel dashboard and a practical check for what a new hire can do independently.</p><a class="pill" href="#from-day-one-case-study">Read case study ↓</a> <a class="pill download" href="./assets/From_Day_One_Onboarding.xlsx" download="From_Day_One_Onboarding.xlsx">Download workbook ↓</a></div></article>
+<section class="detail" id="from-day-one-case-study" aria-labelledby="from-day-one-detail-heading"><div><p class="eyebrow">Case study / Portfolio simulation</p><h4 id="from-day-one-detail-heading">What did the new hires miss?</h4><p class="lede">I used mock records from 12 hires across Service Desk, Sales and Admin to test how an onboarding tracker would surface delays. These figures describe the fictional baseline, not a pilot I ran.</p><div class="stats" role="group" aria-label="Fictional baseline"><div class="metric"><strong>7 / 12</strong><span>Week-one check-ins on time</span></div><div class="metric"><strong>9 / 12</strong><span>Core training completions on time</span></div><div class="metric"><strong>2 / 4</strong><span>Service Desk training completions on time</span></div></div>
+<div class="notes"><div class="note"><h5>What I’d verify first</h5><p>Before blaming the training, I’d check when system access arrived, whether managers were available and when staff recorded completions.</p></div><div class="note"><h5>How I’d check learning</h5><p>After guided practice, I’d give hires a fresh support ticket and score their prioritisation, documentation and routing without prompts.</p></div></div>
+<p class="aside">Adapted from my approach as an ICT lecturer. This is a fictional HR application, not evidence of HR employment or measured pilot results.</p></div></section>
+</div>
       </div>
     </section>
 
