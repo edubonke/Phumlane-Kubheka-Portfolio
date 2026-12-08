@@ -1,0 +1,9 @@
+timestamp_sast,shift,log_flow_m3h,source_flow_m3h,record_status,record_reference
+2026-11-18 06:00,A,116,116,verified,SIM-A01
+2026-11-18 08:00,A,119,119,verified,SIM-A02
+2026-11-18 10:00,A,,,missing,SIM-A03
+2026-11-18 12:00,A,121,121,verified,SIM-A04
+2026-11-18 14:00,B,120,120,verified,SIM-B01
+2026-11-18 16:00,B,123,123,verified,SIM-B02
+2026-11-18 18:00,B,148,124,mismatch,SIM-B03
+2026-11-18 20:00,B,122,122,verified,SIM-B04
